@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ptaf</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon-96x96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЕЕ МЕНЮ -->
+    <nav class="top-menu">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <i class="fa-solid fa-wallet"></i> Ptaf
+            </a>
+            
+            <button class="menu-btn" type="button" onclick="toggleMenu()">
+                <span class="menu-icon"></span>
+            </button>
+            
+            <div class="menu-list" id="menuList">
+                <a class="menu-link active" href="index.html">Главная</a>
+                <a class="menu-link" href="about.html">О проекте</a>
+                <div class="auth-buttons">
+                    <a class="btn-login-nav" href="login.html">Войти</a>
+                    <a class="btn-register-nav" href="login.html" onclick="setRegisterMode()">Регистрация</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ГЛАВНЫЙ БЛОК -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Добро пожаловать в Ptaf</h1>
+                <p>Управляй задачами и финансами в одном месте</p>
+                <hr>
+                <p>Ptaf - Твое Время Твой Бюджет</p>
+                <button class="btn-start" onclick="showStartOptions()">Начать работу</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА -->
+    <div id="startModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeStartOptions()">&times;</span>
+            <h2>Что вы хотите сделать?</h2>
+            <div class="modal-options">
+                <button class="modal-btn" onclick="goToPage('tasks.html')">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Управлять задачами</span>
+                </button>
+                <button class="modal-btn" onclick="goToPage('finance.html')">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Вести учет финансов</span>
+                </button>
+                <button class="modal-btn" onclick="goToPage('login.html')">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Войти в аккаунт</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВОЗМОЖНОСТИ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card" onclick="goToPage('tasks.html')">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h3>Задачи</h3>
+                        <p>Создавай и отслеживай свои дела</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card" onclick="goToPage('finance.html')">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <h3>Финансы</h3>
+                        <p>Веди учет доходов и расходов</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card" onclick="goToPage('profile.html')">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <h3>Профиль</h3>
+                        <p>Смотри свою статистику</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Ptaf</span>
+                    </div>
+                    <p class="footer-description">
+                        Веб-приложение для учета личных задач и финансов. 
+                        Планируй дела, контролируй бюджет, достигай целей.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://vk.com/ptaf_app" class="social-link" title="ВКонтакте" target="_blank">
+                            <i class="fa-brands fa-vk"></i>
+                        </a>
+                        <a href="https://t.me/+69KG8b8uXUc2Mjdi" class="social-link" title="Telegram" target="_blank">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="mailto:aurev5582@gmail.com" class="social-link" title="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разделы</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="login.html">Войти</a></li>
+                        <li><a href="tasks.html">Задачи</a></li>
+                        <li><a href="finance.html">Финансы</a></li>
+                        <li><a href="profile.html">Профиль</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разработчик</h4>
+                    <div class="dev-info">
+                        <div class="dev-item">
+                            <i class="fa-solid fa-user"></i>
+                            <span><strong>Юрьев А.А.</strong></span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>НХТК им. Д.И. Менделеева</span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:aurev5582@gmail.com">aurev5582@gmail.com</a>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026 год</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ptaf. Все права защищены.</p>
+                    <p class="footer-course">Курсовой проект по специальности</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        function showStartOptions() {
+            document.getElementById('startModal').style.display = 'block';
+        }
+        
+        function closeStartOptions() {
+            document.getElementById('startModal').style.display = 'none';
+        }
+        
+        function goToPage(page) {
+            window.location.href = page;
+        }
+        
+        function setRegisterMode() {
+            sessionStorage.setItem('showRegister', 'true');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('startModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        function showStartOptions() {
+            document.getElementById('startModal').style.display = 'block';
+        }
+        
+        function closeStartOptions() {
+            document.getElementById('startModal').style.display = 'none';
+        }
+        
+        function goToPage(page) {
+            window.location.href = page;
+        }
+        
+        function setRegisterMode() {
+            sessionStorage.setItem('showRegister', 'true');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('startModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

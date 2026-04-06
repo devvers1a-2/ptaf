@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ptaf</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon-96x96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЕЕ МЕНЮ -->
+    <nav class="top-menu">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <i class="fa-solid fa-wallet"></i> Ptaf
+            </a>
+            
+            <button class="menu-btn" type="button" onclick="toggleMenu()">
+                <span class="menu-icon"></span>
+            </button>
+            
+            <div class="menu-list" id="menuList">
+                <a class="menu-link" href="index.html">Главная</a>
+                <a class="menu-link active" href="login.html">Войти</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- БЛОК АВТОРИЗАЦИИ -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-box">
+                
+                <div class="auth-toggle">
+                    <button class="toggle-btn active" onclick="showLogin()">Вход</button>
+                    <button class="toggle-btn" onclick="showRegister()">Регистрация</button>
+                </div>
+
+                <!-- ФОРМА ВХОДА -->
+                <form id="loginForm" class="auth-form">
+                    <h2>Вход в аккаунт</h2>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="example@mail.ru" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="********" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Войти</button>
+                    <p class="error-msg" id="loginError"></p>
+                </form>
+
+                <!-- ФОРМА РЕГИСТРАЦИИ -->
+                <form id="registerForm" class="auth-form" style="display: none;">
+                    <h2>Регистрация</h2>
+                    
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" id="regName" placeholder="Иван Иванов" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" placeholder="example@mail.ru" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="regPassword" placeholder="********" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                    <p class="error-msg" id="registerError"></p>
+                    <p class="success-msg" id="registerSuccess"></p>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Ptaf</span>
+                    </div>
+                    <p class="footer-description">
+                        Веб-приложение для учета личных задач и финансов. 
+                        Планируй дела, контролируй бюджет, достигай целей.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://vk.com/ptaf_app" class="social-link" title="ВКонтакте" target="_blank">
+                            <i class="fa-brands fa-vk"></i>
+                        </a>
+                        <a href="https://t.me/+69KG8b8uXUc2Mjdi" class="social-link" title="Telegram" target="_blank">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="mailto:aurev5582@gmail.com" class="social-link" title="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разделы</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="login.html">Войти</a></li>
+                        <li><a href="tasks.html">Задачи</a></li>
+                        <li><a href="finance.html">Финансы</a></li>
+                        <li><a href="profile.html">Профиль</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разработчик</h4>
+                    <div class="dev-info">
+                        <div class="dev-item">
+                            <i class="fa-solid fa-user"></i>
+                            <span><strong>Юрьев А.А.</strong></span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>НХТК им. Д.И. Менделеева</span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:aurev5582@gmail.com">aurev5582@gmail.com</a>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026 год</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ptaf. Все права защищены.</p>
+                    <p class="footer-course">Курсовой проект по специальности</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        function showStartOptions() {
+            document.getElementById('startModal').style.display = 'block';
+        }
+        
+        function closeStartOptions() {
+            document.getElementById('startModal').style.display = 'none';
+        }
+        
+        function goToPage(page) {
+            window.location.href = page;
+        }
+        
+        function setRegisterMode() {
+            sessionStorage.setItem('showRegister', 'true');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('startModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            if (sessionStorage.getItem('showRegister') === 'true') {
+                setTimeout(function() {
+                    showRegister();
+                    sessionStorage.removeItem('showRegister');
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>

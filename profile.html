@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ptaf</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon-96x96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЕЕ МЕНЮ -->
+    <nav class="top-menu">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <i class="fa-solid fa-wallet"></i> Ptaf
+            </a>
+            
+            <button class="menu-btn" type="button" onclick="toggleMenu()">
+                <span class="menu-icon"></span>
+            </button>
+            
+            <div class="menu-list" id="menuList">
+                <a class="menu-link" href="index.html">Главная</a>
+                <a class="menu-link" href="tasks.html">Задачи</a>
+                <a class="menu-link" href="finance.html">Финансы</a>
+                <a class="menu-link active" href="profile.html">Профиль</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- БЛОК ПРОФИЛЯ -->
+    <section class="profile-section">
+        <div class="container">
+            <h2 class="section-title">Мой Профиль</h2>
+            
+            <div class="profile-box">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                
+                <div class="profile-info">
+                    <h3 id="profileName">Загрузка...</h3>
+                    <p class="profile-email" id="profileEmail">...</p>
+                </div>
+
+                <button class="btn-edit-profile" onclick="showEditForm()">
+                    <i class="fa-solid fa-pen"></i> Редактировать профиль
+                </button>
+            </div>
+
+            <div class="edit-form-box" id="editForm" style="display: none;">
+                <h3>Редактирование данных</h3>
+                
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="editName" placeholder="Ваше имя">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmail" placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Новый пароль (оставьте пустым, чтобы не менять)</label>
+                    <input type="password" id="editPassword" placeholder="********">
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-submit" onclick="saveProfile()">Сохранить изменения</button>
+                    <button class="btn-cancel" onclick="hideEditForm()">Отмена</button>
+                </div>
+                
+                <p class="error-msg" id="profileError"></p>
+                <p class="success-msg" id="profileSuccess"></p>
+            </div>
+
+            <div class="profile-stats">
+                <h3>Статистика</h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="stat-value" id="statTasks">0</div>
+                        <div class="stat-label">Всего задач</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="stat-value" id="statTransactions">0</div>
+                        <div class="stat-label">Транзакций</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-logout">
+                <button class="btn-logout-large" onclick="logout()">
+                    <i class="fa-solid fa-sign-out-alt"></i> Выйти из аккаунта
+                </button>
+            </div>
+        </div>
+    </section>
+    <div class="reset-section">
+        <button class="btn-reset" onclick="resetCompletedTasks()">
+            <i class="fa-solid fa-rotate-left"></i> Сбросить выполненные задачи
+        </button>
+    </div>
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Ptaf</span>
+                    </div>
+                    <p class="footer-description">
+                        Веб-приложение для учета личных задач и финансов. 
+                        Планируй дела, контролируй бюджет, достигай целей.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://vk.com/ptaf_app" class="social-link" title="ВКонтакте" target="_blank">
+                            <i class="fa-brands fa-vk"></i>
+                        </a>
+                        <a href="https://t.me/+69KG8b8uXUc2Mjdi" class="social-link" title="Telegram" target="_blank">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="mailto:aurev5582@gmail.com" class="social-link" title="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разделы</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="login.html">Войти</a></li>
+                        <li><a href="tasks.html">Задачи</a></li>
+                        <li><a href="finance.html">Финансы</a></li>
+                        <li><a href="profile.html">Профиль</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разработчик</h4>
+                    <div class="dev-info">
+                        <div class="dev-item">
+                            <i class="fa-solid fa-user"></i>
+                            <span><strong>Юрьев А.А.</strong></span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>НХТК им. Д.И. Менделеева</span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:aurev5582@gmail.com">aurev5582@gmail.com</a>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026 год</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ptaf. Все права защищены.</p>
+                    <p class="footer-course">Курсовой проект по специальности</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        function showStartOptions() {
+            document.getElementById('startModal').style.display = 'block';
+        }
+        
+        function closeStartOptions() {
+            document.getElementById('startModal').style.display = 'none';
+        }
+        
+        function goToPage(page) {
+            window.location.href = page;
+        }
+        
+        function setRegisterMode() {
+            sessionStorage.setItem('showRegister', 'true');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('startModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (!currentUser) {
+                alert('⚠️ Вам нужно войти в аккаунт для доступа к профилю!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = JSON.parse(currentUser);
+            
+            document.getElementById('profileName').textContent = user.name || 'Пользователь';
+            document.getElementById('profileEmail').textContent = user.email || '';
+            
+            const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+            const completedTasks = tasks.filter(t => t.completed).length;
+            
+            document.getElementById('statTasks').textContent = tasks.length;
+            document.getElementById('statCompletedTasks').textContent = completedTasks;
+            
+            const transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+            document.getElementById('statTransactions').textContent = transactions.length;
+        });
+    </script>
+</body>
+</html>

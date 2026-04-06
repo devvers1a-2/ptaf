@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ptaf</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon-96x96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+    <!-- ВЕРХНЕЕ МЕНЮ -->
+    <nav class="top-menu">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <i class="fa-solid fa-wallet"></i> Ptaf
+            </a>
+            
+            <button class="menu-btn" type="button" onclick="toggleMenu()">
+                <span class="menu-icon"></span>
+            </button>
+            
+            <div class="menu-list" id="menuList">
+                <a class="menu-link" href="index.html">Главная</a>
+                <a class="menu-link active" href="about.html">О проекте</a>
+                <div class="auth-buttons">
+                    <a class="btn-login-nav" href="login.html">Войти</a>
+                    <a class="btn-register-nav" href="login.html" onclick="setRegisterMode()">Регистрация</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ГЛАВНЫЙ БЛОК С МИССИЕЙ -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="mission-box">
+                <h1>Наша Миссия</h1>
+                <p class="mission-text">
+                    Мы хотим помочь людям стать более <strong>дисциплинированными</strong> в тратах, 
+                    более <strong>организованными</strong> в делах и более <strong>позитивными</strong> в жизни.
+                </p>
+                <div class="mission-icons">
+                    <div class="mission-icon-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Забота о себе</span>
+                    </div>
+                    <div class="mission-icon-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Время с близкими</span>
+                    </div>
+                    <div class="mission-icon-item">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>Финансовая грамотность</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЧЕМУ МЫ -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Почему Ptaf?</h2>
+            <p class="section-subtitle">Мы переплюнули все другие проекты в этой сфере</p>
+            
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Всё в одном месте</h3>
+                    <p>Не нужно переключаться между Todoist и CoinKeeper. Задачи и финансы — в едином интерфейсе.</p>
+                </div>
+                
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>Бесплатно и безопасно</h3>
+                    <p>Никаких подписок. Ваши данные хранятся локально в браузере — только вы имеете к ним доступ.</p>
+                </div>
+                
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                    <h3>Наглядная аналитика</h3>
+                    <p>Красивые графики показывают, куда уходят деньги и сколько задач вы выполнили.</p>
+                </div>
+                
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Работает везде</h3>
+                    <p>Откройте в любом браузере на компьютере, планшете или телефоне — без установки приложений.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФИЛОСОФИЯ -->
+    <section class="philosophy">
+        <div class="container">
+            <h2 class="section-title">Наша Философия</h2>
+            
+            <div class="philosophy-content">
+                <div class="philosophy-block">
+                    <div class="philosophy-number">01</div>
+                    <h3>Дисциплина в тратах</h3>
+                    <p>
+                        Мы верим, что финансовая свобода начинается с осознанного отношения к каждому рублю. 
+                        Ptaf помогает понять, на что вы тратите деньги, и найти баланс между «хочу» и «надо».
+                    </p>
+                </div>
+                
+                <div class="philosophy-block">
+                    <div class="philosophy-number">02</div>
+                    <h3>Время с близкими</h3>
+                    <p>
+                        Самые важные задачи — не рабочие, а личные. Прогулка с семьёй, ужин с друзьями, 
+                        хобби наедине с собой. Ptaf напоминает: жизнь — это не только дедлайны.
+                    </p>
+                </div>
+                
+                <div class="philosophy-block">
+                    <div class="philosophy-number">03</div>
+                    <h3>Позитивный взгляд</h3>
+                    <p>
+                        Каждая выполненная задача и каждый сохранённый рубль — это маленькая победа. 
+                        Мы помогаем видеть прогресс и радоваться ему, шаг за шагом.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О РАЗРАБОТЧИКЕ -->
+    <section class="developer-section">
+        <div class="container">
+            <div class="developer-box">
+                <div class="developer-avatar">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="developer-info">
+                    <h2>О разработчике</h2>
+                    <p class="developer-name"><strong>Юрьев А.А.</strong></p>
+                    <p class="developer-college">ГБПОУ НСО «Новосибирский химико-технологический колледж им. Д.И. Менделеева»</p>
+                    <p class="developer-year">2026 год</p>
+                    <div class="developer-contact">
+                        <a href="mailto:aurev5582@gmail.com" class="contact-btn">
+                            <i class="fa-solid fa-envelope"></i> Написать разработчику
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРИЗЫВ К ДЕЙСТВИЮ -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Готовы начать?</h2>
+                <p>Присоединяйтесь к тысячам пользователей, которые уже изменили свою жизнь к лучшему</p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="cta-btn cta-primary">Зарегистрироваться</a>
+                    <a href="index.html" class="cta-btn cta-secondary">Узнать больше</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Ptaf</span>
+                    </div>
+                    <p class="footer-description">
+                        Веб-приложение для учета личных задач и финансов. 
+                        Планируй дела, контролируй бюджет, достигай целей.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://vk.com/ptaf_app" class="social-link" title="ВКонтакте" target="_blank">
+                            <i class="fa-brands fa-vk"></i>
+                        </a>
+                        <a href="https://t.me/+69KG8b8uXUc2Mjdi" class="social-link" title="Telegram" target="_blank">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="mailto:aurev5582@gmail.com" class="social-link" title="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разделы</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="login.html">Войти</a></li>
+                        <li><a href="tasks.html">Задачи</a></li>
+                        <li><a href="finance.html">Финансы</a></li>
+                        <li><a href="profile.html">Профиль</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Разработчик</h4>
+                    <div class="dev-info">
+                        <div class="dev-item">
+                            <i class="fa-solid fa-user"></i>
+                            <span><strong>Юрьев А.А.</strong></span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>НХТК им. Д.И. Менделеева</span>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:aurev5582@gmail.com">aurev5582@gmail.com</a>
+                        </div>
+                        <div class="dev-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>2026 год</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ptaf. Все права защищены.</p>
+                    <p class="footer-course">Курсовой проект по специальности</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        function showStartOptions() {
+            document.getElementById('startModal').style.display = 'block';
+        }
+        
+        function closeStartOptions() {
+            document.getElementById('startModal').style.display = 'none';
+        }
+        
+        function goToPage(page) {
+            window.location.href = page;
+        }
+        
+        function setRegisterMode() {
+            sessionStorage.setItem('showRegister', 'true');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('startModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            const menuList = document.getElementById('menuList');
+            menuList.classList.toggle('show');
+        }
+
+        function setRegisterMode() {
+            sessionStorage.setItem('showRegister', 'true');
+        }
+    </script>
+</body>
+</html>
